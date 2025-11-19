@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GamerStore - Cupones y Métodos de Pago</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-color: #ff6b35;
+        --secondary-color: #004e89;
+        --accent-color: #1ec8a1;
+        --dark-bg: #0a0e27;
+        --light-bg: #1a1f3a;
+        --text-light: #e0e0e0;
+        --text-dark: #333;
+        --border-color: #2a2f4a;
+        --success: #00d084;
+        --warning: #ffa500;
+        --error: #ff4444;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--dark-bg);
+        color: var(--text-light);
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* NAVBAR */
+      nav {
+        background-color: var(--light-bg);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        border-bottom: 2px solid var(--primary-color);
+      }
+
+      .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 24px;
+        font-weight: bold;
+        color: var(--primary-color);
+      }
+
+      .nav-logo i {
+        font-size: 28px;
+      }
+
+      .nav-links a {
+        color: var(--text-light);
+        text-decoration: none;
+        margin-left: 30px;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary-color);
+      }
+
+      /* HERO */
+      .hero {
+        background: linear-gradient(
+          135deg,
+          var(--secondary-color),
+          var(--primary-color)
+        );
+        padding: 60px 20px;
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+        margin-bottom: 10px;
+      }
+
+      .hero p {
+        font-size: 18px;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      /* CONTENT */
+      .content {
+        padding: 40px 0;
+      }
+
+      h2 {
+        color: var(--primary-color);
+        margin-top: 40px;
+        margin-bottom: 20px;
+        font-size: 32px;
+        border-bottom: 3px solid var(--accent-color);
+        padding-bottom: 10px;
+      }
+
+      h3 {
+        color: var(--accent-color);
+        margin-top: 25px;
+        margin-bottom: 15px;
+        font-size: 22px;
+      }
+
+      h4 {
+        color: var(--secondary-color);
+        margin-top: 15px;
+        margin-bottom: 10px;
+        font-size: 18px;
+      }
+
+      p {
+        margin-bottom: 15px;
+        line-height: 1.8;
+      }
+
+      /* CUPONES */
+      .cupones-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin: 20px 0;
+      }
+
+      .cupon-card {
+        background-color: var(--light-bg);
+        border-left: 5px solid var(--accent-color);
+        padding: 20px;
+        border-radius: 8px;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .cupon-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(30, 200, 161, 0.2);
+      }
+
+      .cupon-code {
+        background-color: var(--dark-bg);
+        color: var(--primary-color);
+        padding: 10px 15px;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 18px;
+        margin-bottom: 10px;
+        text-align: center;
+        font-family: "Courier New", monospace;
+      }
+
+      .cupon-discount {
+        font-size: 24px;
+        color: var(--success);
+        font-weight: bold;
+        margin: 10px 0;
+      }
+
+      .cupon-info {
+        font-size: 14px;
+        color: rgba(224, 224, 224, 0.7);
+        margin: 8px 0;
+      }
+
+      .cupon-status {
+        display: inline-block;
+        background-color: var(--success);
+        color: var(--dark-bg);
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        margin-top: 10px;
+      }
+
+      /* MÉTODOS DE PAGO */
+      .metodos-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin: 20px 0;
+      }
+
+      .metodo-card {
+        background-color: var(--light-bg);
+        border-left: 5px solid var(--primary-color);
+        padding: 20px;
+        border-radius: 8px;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .metodo-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+      }
+
+      .metodo-icon {
+        font-size: 48px;
+        margin-bottom: 10px;
+      }
+
+      .metodo-nombre {
+        font-size: 18px;
+        font-weight: bold;
+        color: var(--primary-color);
+        margin-bottom: 8px;
+      }
+
+      .metodo-comisión {
+        display: inline-block;
+        background-color: rgba(30, 200, 161, 0.2);
+        color: var(--accent-color);
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 12px;
+        margin-bottom: 10px;
+      }
+
+      .metodo-tiempo {
+        color: rgba(224, 224, 224, 0.7);
+        font-size: 14px;
+        margin: 8px 0;
+      }
+
+      .metodo-desc {
+        font-size: 13px;
+        color: rgba(224, 224, 224, 0.8);
+        line-height: 1.5;
+      }
+
+      /* TABLA */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        background-color: var(--light-bg);
+      }
+
+      th {
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 15px;
+        text-align: left;
+        font-weight: bold;
+      }
+
+      td {
+        padding: 12px 15px;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      tr:hover {
+        background-color: rgba(255, 107, 53, 0.05);
+      }
+
+      /* LISTAS */
+      ul,
+      ol {
+        margin-left: 20px;
+        margin-bottom: 15px;
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      .check {
+        color: var(--success);
+        font-weight: bold;
+        margin-right: 8px;
+      }
+
+      .cross {
+        color: var(--error);
+        font-weight: bold;
+        margin-right: 8px;
+      }
+
+      /* CAJAS DE CÓDIGO */
+      code {
+        background-color: var(--dark-bg);
+        color: var(--accent-color);
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-family: "Courier New", monospace;
+      }
+
+      pre {
+        background-color: var(--dark-bg);
+        border-left: 4px solid var(--primary-color);
+        padding: 15px;
+        border-radius: 5px;
+        overflow-x: auto;
+        margin: 15px 0;
+      }
+
+      pre code {
+        color: var(--text-light);
+        padding: 0;
+      }
+
+      /* TABS */
+      .tabs {
+        display: flex;
+        gap: 0;
+        margin-bottom: 20px;
+        border-bottom: 2px solid var(--border-color);
+      }
+
+      .tab-btn {
+        padding: 12px 20px;
+        background: transparent;
+        border: none;
+        color: var(--text-light);
+        cursor: pointer;
+        font-size: 14px;
+        border-bottom: 3px solid transparent;
+        transition: all 0.3s;
+      }
+
+      .tab-btn:hover {
+        color: var(--primary-color);
+      }
+
+      .tab-btn.active {
+        color: var(--primary-color);
+        border-bottom-color: var(--primary-color);
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      /* FOOTER */
+      footer {
+        background-color: var(--light-bg);
+        padding: 30px 0;
+        margin-top: 60px;
+        border-top: 2px solid var(--border-color);
+        text-align: center;
+      }
+
+      .back-btn {
+        display: inline-block;
+        background-color: var(--primary-color);
+        color: white;
+        padding: 12px 30px;
+        text-decoration: none;
+        border-radius: 5px;
+        margin: 20px 0;
+        transition: background-color 0.3s;
+      }
+
+      .back-btn:hover {
+        background-color: var(--secondary-color);
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 32px;
+        }
+
+        .nav-links a {
+          margin-left: 15px;
+          font-size: 14px;
+        }
+
+        table {
+          font-size: 12px;
+        }
+
+        th,
+        td {
+          padding: 10px;
+        }
+
+        .cupones-grid,
+        .metodos-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* UTILIDADES */
+      .highlight {
+        background-color: rgba(255, 107, 53, 0.2);
+        padding: 15px;
+        border-radius: 5px;
+        margin: 15px 0;
+      }
+
+      .success-box {
+        background-color: rgba(0, 208, 132, 0.2);
+        border-left: 4px solid var(--success);
+        padding: 15px;
+        border-radius: 5px;
+        margin: 15px 0;
+      }
+
+      .warning-box {
+        background-color: rgba(255, 165, 0, 0.2);
+        border-left: 4px solid var(--warning);
+        padding: 15px;
+        border-radius: 5px;
+        margin: 15px 0;
+      }
+
+      .error-box {
+        background-color: rgba(255, 68, 68, 0.2);
+        border-left: 4px solid var(--error);
+        padding: 15px;
+        border-radius: 5px;
+        margin: 15px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav>
+      <div class="container">
+        <div class="nav-content">
+          <div class="nav-logo">
+            <i class="fas fa-tag"></i>
+            <span>Cupones & Pagos</span>
+          </div>
+          <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Tienda</a>
+            <a href="#cupones">Cupones</a>
+            <a href="#metodos">Métodos</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <h1>💰 Cupones y Métodos de Pago</h1>
+        <p>Descubre todas las formas de ahorrar y pagar en GamerStore</p>
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+    <main class="container content">
+      <!-- TABLA DE CONTENIDOS -->
+      <div class="highlight">
+        <h3>📋 Tabla de Contenidos</h3>
+        <ul>
+          <li>
+            <a href="#cupones" style="color: var(--primary-color)"
+              >Cupones Disponibles</a
+            >
+          </li>
+          <li>
+            <a href="#metodos" style="color: var(--primary-color)"
+              >Métodos de Pago</a
+            >
+          </li>
+          <li>
+            <a href="#usar-cupones" style="color: var(--primary-color)"
+              >Cómo Usar Cupones</a
+            >
+          </li>
+          <li>
+            <a href="#cambiar-pago" style="color: var(--primary-color)"
+              >Cómo Cambiar Método de Pago</a
+            >
+          </li>
+          <li>
+            <a href="#descuentos" style="color: var(--primary-color)"
+              >Sistema de Descuentos</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <!-- CUPONES -->
+      <section id="cupones">
+        <h2>🎟️ Cupones Disponibles</h2>
+
+        <div class="cupones-grid">
+          <!-- GAMING2024 -->
+          <div class="cupon-card">
+            <div class="cupon-code">GAMING2024</div>
+            <div class="cupon-discount">15% Descuento</div>
+            <div class="cupon-info"><strong>Tipo:</strong> Porcentual</div>
+            <div class="cupon-info"><strong>Compra Mínima:</strong> $50</div>
+            <div class="cupon-info">
+              <strong>Usos:</strong> 85/100 disponibles
+            </div>
+            <div class="cupon-info"><strong>Vencimiento:</strong> 90 días</div>
+            <p style="font-size: 13px; color: #b0b0b0; margin-top: 10px">
+              En toda la tienda
+            </p>
+            <span class="cupon-status">✓ Activo</span>
+          </div>
+
+          <!-- WELCOME10 -->
+          <div class="cupon-card">
+            <div class="cupon-code">WELCOME10</div>
+            <div class="cupon-discount">10% Descuento</div>
+            <div class="cupon-info"><strong>Tipo:</strong> Porcentual</div>
+            <div class="cupon-info"><strong>Compra Mínima:</strong> $30</div>
+            <div class="cupon-info">
+              <strong>Usos:</strong> 489/500 disponibles
+            </div>
+            <div class="cupon-info"><strong>Vencimiento:</strong> 60 días</div>
+            <p style="font-size: 13px; color: #b0b0b0; margin-top: 10px">
+              Para nuevos usuarios
+            </p>
+            <span class="cupon-status">✓ Activo</span>
+          </div>
+
+          <!-- GAMER50 -->
+          <div class="cupon-card">
+            <div class="cupon-code">GAMER50</div>
+            <div class="cupon-discount">$50 Descuento</div>
+            <div class="cupon-info"><strong>Tipo:</strong> Fijo</div>
+            <div class="cupon-info"><strong>Compra Mínima:</strong> $300</div>
+            <div class="cupon-info">
+              <strong>Usos:</strong> 42/50 disponibles
+            </div>
+            <div class="cupon-info"><strong>Vencimiento:</strong> 45 días</div>
+            <p style="font-size: 13px; color: #b0b0b0; margin-top: 10px">
+              Gran descuento en compras grandes
+            </p>
+            <span class="cupon-status">✓ Activo</span>
+          </div>
+
+          <!-- MEGA25 -->
+          <div class="cupon-card">
+            <div class="cupon-code">MEGA25</div>
+            <div class="cupon-discount">25% Descuento</div>
+            <div class="cupon-info"><strong>Tipo:</strong> Porcentual</div>
+            <div class="cupon-info"><strong>Compra Mínima:</strong> $150</div>
+            <div class="cupon-info">
+              <strong>Usos:</strong> 62/75 disponibles
+            </div>
+            <div class="cupon-info"><strong>Vencimiento:</strong> 120 días</div>
+            <p style="font-size: 13px; color: #b0b0b0; margin-top: 10px">
+              Componentes de PC
+            </p>
+            <span class="cupon-status">✓ Activo</span>
+          </div>
+
+          <!-- VERANO30 -->
+          <div class="cupon-card">
+            <div class="cupon-code">VERANO30</div>
+            <div class="cupon-discount">30% Descuento</div>
+            <div class="cupon-info"><strong>Tipo:</strong> Porcentual</div>
+            <div class="cupon-info"><strong>Compra Mínima:</strong> $100</div>
+            <div class="cupon-info">
+              <strong>Usos:</strong> 178/200 disponibles
+            </div>
+            <div class="cupon-info"><strong>Vencimiento:</strong> 30 días</div>
+            <p style="font-size: 13px; color: #b0b0b0; margin-top: 10px">
+              Monitores y periféricos
+            </p>
+            <span class="cupon-status">✓ Activo</span>
+          </div>
+
+          <!-- TECH100 -->
+          <div class="cupon-card">
+            <div class="cupon-code">TECH100</div>
+            <div class="cupon-discount">$100 Descuento</div>
+            <div class="cupon-info"><strong>Tipo:</strong> Fijo</div>
+            <div class="cupon-info"><strong>Compra Mínima:</strong> $1000</div>
+            <div class="cupon-info">
+              <strong>Usos:</strong> 28/30 disponibles
+            </div>
+            <div class="cupon-info"><strong>Vencimiento:</strong> 180 días</div>
+            <p style="font-size: 13px; color: #b0b0b0; margin-top: 10px">
+              Componentes premium
+            </p>
+            <span class="cupon-status">✓ Activo</span>
+          </div>
+
+          <!-- SILLAS20 -->
+          <div class="cupon-card">
+            <div class="cupon-code">SILLAS20</div>
+            <div class="cupon-discount">20% Descuento</div>
+            <div class="cupon-info"><strong>Tipo:</strong> Porcentual</div>
+            <div class="cupon-info"><strong>Compra Mínima:</strong> $200</div>
+            <div class="cupon-info">
+              <strong>Usos:</strong> 87/100 disponibles
+            </div>
+            <div class="cupon-info"><strong>Vencimiento:</strong> 60 días</div>
+            <p style="font-size: 13px; color: #b0b0b0; margin-top: 10px">
+              Sillas gaming
+            </p>
+            <span class="cupon-status">✓ Activo</span>
+          </div>
+
+          <!-- VIP15 -->
+          <div class="cupon-card">
+            <div class="cupon-code">VIP15</div>
+            <div class="cupon-discount">15% Descuento</div>
+            <div class="cupon-info"><strong>Tipo:</strong> Porcentual</div>
+            <div class="cupon-info">
+              <strong>Compra Mínima:</strong> Sin mínimo
+            </div>
+            <div class="cupon-info"><strong>Usos:</strong> Ilimitados</div>
+            <div class="cupon-info"><strong>Vencimiento:</strong> 365 días</div>
+            <p style="font-size: 13px; color: #b0b0b0; margin-top: 10px">
+              Miembros VIP
+            </p>
+            <span class="cupon-status">✓ Activo</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÉTODOS DE PAGO -->
+      <section id="metodos">
+        <h2>💳 Métodos de Pago</h2>
+
+        <div class="metodos-grid">
+          <!-- Tarjeta de Crédito -->
+          <div class="metodo-card">
+            <div class="metodo-icon">💳</div>
+            <div class="metodo-nombre">Tarjeta de Crédito</div>
+            <span class="metodo-comisión">0% Comisión</span>
+            <div class="metodo-tiempo">⏱️ Procesamiento inmediato</div>
+            <div class="metodo-desc">
+              Aceptamos Visa, Mastercard y American Express. Transacción segura
+              con encriptación SSL.
+            </div>
+          </div>
+
+          <!-- Tarjeta de Débito -->
+          <div class="metodo-card">
+            <div class="metodo-icon">🏦</div>
+            <div class="metodo-nombre">Tarjeta de Débito</div>
+            <span class="metodo-comisión">0% Comisión</span>
+            <div class="metodo-tiempo">⏱️ 1-2 días hábiles</div>
+            <div class="metodo-desc">
+              Tarjetas de débito internacionales. Fondos deducidos directamente
+              de tu cuenta.
+            </div>
+          </div>
+
+          <!-- PayPal -->
+          <div class="metodo-card">
+            <div class="metodo-icon">🔵</div>
+            <div class="metodo-nombre">PayPal</div>
+            <span class="metodo-comisión">2.9% Comisión</span>
+            <div class="metodo-tiempo">⏱️ 1-3 días hábiles</div>
+            <div class="metodo-desc">
+              Billetera digital segura con protección del comprador incluida.
+            </div>
+          </div>
+
+          <!-- Transferencia Bancaria -->
+          <div class="metodo-card">
+            <div class="metodo-icon">🏧</div>
+            <div class="metodo-nombre">Transferencia Bancaria</div>
+            <span class="metodo-comisión">0% Comisión</span>
+            <div class="metodo-tiempo">⏱️ 2-5 días hábiles</div>
+            <div class="metodo-desc">
+              Transferencia directa a nuestra cuenta. Bajo costo y comprobante
+              verificable.
+            </div>
+          </div>
+
+          <!-- Criptomonedas -->
+          <div class="metodo-card">
+            <div class="metodo-icon">₿</div>
+            <div class="metodo-nombre">Criptomonedas</div>
+            <span class="metodo-comisión">0% Comisión</span>
+            <div class="metodo-tiempo">
+              ⏱️ Inmediato (después de confirmación)
+            </div>
+            <div class="metodo-desc">
+              Bitcoin, Ethereum, USDT. Transacción segura y descentralizada.
+            </div>
+          </div>
+
+          <!-- Cuotas Sin Interés -->
+          <div class="metodo-card">
+            <div class="metodo-icon">📅</div>
+            <div class="metodo-nombre">Cuotas Sin Interés</div>
+            <span class="metodo-comisión">0% Comisión</span>
+            <div class="metodo-tiempo">⏱️ Inmediato</div>
+            <div class="metodo-desc">
+              Hasta 12 cuotas sin interés. Distribuye tu pago en el tiempo que
+              necesites.
+            </div>
+          </div>
+
+          <!-- Billetera Digital -->
+          <div class="metodo-card">
+            <div class="metodo-icon">📱</div>
+            <div class="metodo-nombre">Billetera Digital</div>
+            <span class="metodo-comisión">0% Comisión</span>
+            <div class="metodo-tiempo">⏱️ Inmediato</div>
+            <div class="metodo-desc">
+              Google Pay, Apple Pay, Samsung Pay. Pago rápido con autenticación
+              biométrica.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CÓMO USAR CUPONES -->
+      <section id="usar-cupones">
+        <h2>📝 Cómo Usar Cupones</h2>
+
+        <h3>Paso a Paso:</h3>
+        <ol>
+          <li>
+            <strong>Agregar Productos:</strong> Navega por la tienda y agrega
+            los productos que desees
+          </li>
+          <li>
+            <strong>Abrir Carrito:</strong> Haz clic en el icono del carrito en
+            la parte superior derecha
+          </li>
+          <li>
+            <strong>Ingresa el Código:</strong> En la sección "Código de Cupón",
+            escriba el código exacto
+          </li>
+          <li>
+            <strong>Aplicar:</strong> Haz clic en el botón "Aplicar" o presiona
+            Enter
+          </li>
+          <li>
+            <strong>Verificar Descuento:</strong> El descuento aparecerá en la
+            línea "Descuento:"
+          </li>
+        </ol>
+
+        <h3>Ejemplo de Descuento Porcentual:</h3>
+        <pre>
+Subtotal:     $500.00
+Descuento:    -$75.00 (15%)
+Total:        $425.00
+            </pre
+        >
+
+        <h3>Ejemplo de Descuento Fijo:</h3>
+        <pre>
+Subtotal:     $350.00
+Descuento:    -$50.00
+Total:        $300.00
+            </pre
+        >
+
+        <div class="warning-box">
+          <strong>⚠️ Validaciones Importantes:</strong>
+          <ul>
+            <li>✓ El código debe ser válido</li>
+            <li>✓ El cupón debe estar activo</li>
+            <li>✓ Debe haber usos disponibles</li>
+            <li>✓ No puede estar expirado</li>
+            <li>✓ La compra debe cumplir el mínimo requerido</li>
+            <li>✓ Los códigos no son case-sensitive</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CAMBIAR MÉTODO DE PAGO -->
+      <section id="cambiar-pago">
+        <h2>🛒 Cómo Cambiar Método de Pago</h2>
+
+        <h3>Proceso:</h3>
+        <ol>
+          <li>Asegúrate de tener productos en el carrito</li>
+          <li>Si tienes un cupón, aplícalo primero</li>
+          <li>Busca la sección "Método de Pago"</li>
+          <li>Haz clic en el menú desplegable</li>
+          <li>Selecciona tu método preferido</li>
+          <li>Si aplica comisión, verás una notificación</li>
+          <li>Haz clic en "Proceder al Pago"</li>
+        </ol>
+
+        <div class="success-box">
+          <strong>💡 Consejo:</strong> Si seleccionas PayPal, verás una
+          notificación indicando la comisión del 2.9% que se agregará al total.
+        </div>
+      </section>
+
+      <!-- SISTEMA DE DESCUENTOS -->
+      <section id="descuentos">
+        <h2>🎯 Sistema de Descuentos</h2>
+
+        <h3>Tipos de Descuentos:</h3>
+
+        <h4>1. Descuentos Porcentuales</h4>
+        <p>Se calcula como un porcentaje del subtotal.</p>
+        <pre>
+Fórmula: (Subtotal × Porcentaje) ÷ 100
+Ejemplo: $100 × 15% = $15 de descuento
+Total: $100 - $15 = $85
+            </pre
+        >
+
+        <h4>2. Descuentos Fijos</h4>
+        <p>Cantidad fija de dinero que se resta directamente.</p>
+        <pre>
+Fórmula: Subtotal - Cantidad Fija
+Ejemplo: $350 - $50 = $300
+            </pre
+        >
+
+        <h3>Orden de Cálculo:</h3>
+        <pre>
+1. Subtotal = suma de todos los productos
+2. - Descuento (si aplica cupón)
+3. + Comisión (si aplica método de pago)
+4. = Total Final a Pagar
+            </pre
+        >
+
+        <h3>Limitaciones:</h3>
+        <ul>
+          <li>Un cupón por compra</li>
+          <li>Los cupones no se pueden combinar</li>
+          <li>El descuento nunca puede ser negativo</li>
+          <li>Los cupones no son transferibles</li>
+        </ul>
+      </section>
+
+      <!-- TABLA COMPARATIVA -->
+      <section>
+        <h2>📊 Tabla Comparativa de Métodos</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Método</th>
+              <th>Comisión</th>
+              <th>Tiempo</th>
+              <th>Seguridad</th>
+              <th>Móvil</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tarjeta Crédito</strong></td>
+              <td>0%</td>
+              <td>Inmediato</td>
+              <td>⭐⭐⭐⭐⭐</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td><strong>Tarjeta Débito</strong></td>
+              <td>0%</td>
+              <td>1-2 días</td>
+              <td>⭐⭐⭐⭐⭐</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td><strong>PayPal</strong></td>
+              <td>2.9%</td>
+              <td>1-3 días</td>
+              <td>⭐⭐⭐⭐⭐</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td><strong>Transferencia</strong></td>
+              <td>0%</td>
+              <td>2-5 días</td>
+              <td>⭐⭐⭐⭐</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td><strong>Criptomonedas</strong></td>
+              <td>0%</td>
+              <td>Inmediato</td>
+              <td>⭐⭐⭐⭐⭐</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td><strong>Cuotas</strong></td>
+              <td>0%</td>
+              <td>Inmediato</td>
+              <td>⭐⭐⭐⭐⭐</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td><strong>Billetera Digital</strong></td>
+              <td>0%</td>
+              <td>Inmediato</td>
+              <td>⭐⭐⭐⭐⭐</td>
+              <td>✓</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- PREGUNTAS FRECUENTES -->
+      <section>
+        <h2>❓ Preguntas Frecuentes</h2>
+
+        <h3>¿Puedo usar múltiples cupones?</h3>
+        <p>
+          No, solo puedes usar un cupón por compra. Los cupones no se pueden
+          acumular.
+        </p>
+
+        <h3>¿Cuándo se procesa mi pago?</h3>
+        <p>
+          Depende del método elegido. Las tarjetas son inmediatas, las
+          transferencias pueden tardar 2-5 días.
+        </p>
+
+        <h3>¿Mi información de pago está segura?</h3>
+        <p>
+          Sí, usamos encriptación SSL de 256 bits. Todos los métodos de pago son
+          seguros y verificados.
+        </p>
+
+        <h3>¿Puedo cambiar el cupón después de aplicarlo?</h3>
+        <p>
+          Actualmente, debes vaciar el carrito y comenzar de nuevo para cambiar
+          el cupón.
+        </p>
+
+        <h3>¿Hay reembolsos?</h3>
+        <p>
+          Sí, los reembolsos se procesan en 5-10 días hábiles. El descuento del
+          cupón se resta del reembolso.
+        </p>
+      </section>
+
+      <!-- INFORMACIÓN IMPORTANTE -->
+      <section>
+        <h2>ℹ️ Información Importante</h2>
+
+        <div class="error-box">
+          <strong>🔒 Seguridad:</strong>
+          <p>
+            Nunca compartir tus datos de pago con nadie. Nuestro sitio usa
+            encriptación de nivel bancario.
+          </p>
+        </div>
+
+        <div class="warning-box">
+          <strong>⚠️ Cupones Caducados:</strong>
+          <p>
+            Cuando un cupón caduca, no podrá ser usado nuevamente. Recibirás
+            notificación si está próximo a expirar.
+          </p>
+        </div>
+
+        <div class="success-box">
+          <strong>✨ Consejos:</strong>
+          <ul>
+            <li>Revisa los cupones disponibles antes de comprar</li>
+            <li>Usa VIP15 si es miembro frecuente (15% permanente)</li>
+            <li>Compara métodos de pago según tu disponibilidad</li>
+            <li>Las cuotas son ideales para compras grandes</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- BOTÓN VOLVER -->
+      <div style="text-align: center; margin: 40px 0">
+        <a href="index.html" class="back-btn">
+          <i class="fas fa-arrow-left"></i> Volver a la Tienda
+        </a>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <p><strong>GamerStore</strong> - Tienda de Productos Gaming</p>
+        <p>Cupones y Métodos de Pago • Última actualización: 2024</p>
+        <p>Soporte: support@gamerstore.com</p>
+      </div>
+    </footer>
+
+    <script>
+      // TAB FUNCTIONALITY (if needed in future)
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          // Remove active class from all
+          tabBtns.forEach((b) => b.classList.remove("active"));
+          tabContents.forEach((c) => c.classList.remove("active"));
+
+          // Add active class to clicked
+          this.classList.add("active");
+          const contentId = this.getAttribute("data-content");
+          document.getElementById(contentId).classList.add("active");
+        });
+      });
+
+      // SMOOTH SCROLL
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

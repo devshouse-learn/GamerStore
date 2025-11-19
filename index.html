@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GamerStore - Tienda Gaming</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <i class="fas fa-gamepad"></i>
+          <span>GamerStore</span>
+        </div>
+
+        <div class="nav-menu">
+          <a href="#home" class="nav-link">
+            <i class="fas fa-home"></i>
+            <span class="nav-text" data-es="Inicio" data-en="Home">Inicio</span>
+          </a>
+          <a href="#products" class="nav-link">
+            <i class="fas fa-box"></i>
+            <span class="nav-text" data-es="Productos" data-en="Products"
+              >Productos</span
+            >
+          </a>
+          <a href="cupones-pagos.html" class="nav-link">
+            <i class="fas fa-tag"></i>
+            <span class="nav-text" data-es="Cupones" data-en="Coupons"
+              >Cupones</span
+            >
+          </a>
+          <a href="#about" class="nav-link">
+            <i class="fas fa-info-circle"></i>
+            <span class="nav-text" data-es="Acerca De" data-en="About"
+              >Acerca De</span
+            >
+          </a>
+        </div>
+
+        <div class="nav-right">
+          <button class="cart-btn" id="cartBtn">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+          </button>
+
+          <div class="language-selector">
+            <button class="lang-btn" id="langEs" data-lang="es">ES</button>
+            <button class="lang-btn" id="langEn" data-lang="en">EN</button>
+          </div>
+
+          <button class="auth-btn" id="authBtn">
+            <i class="fas fa-sign-in-alt"></i>
+            <span class="auth-text" data-es="Iniciar Sesión" data-en="Login"
+              >Iniciar Sesión</span
+            >
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MODAL CARRITO -->
+    <div class="modal" id="cartModal">
+      <div class="modal-content modal-lg">
+        <div class="modal-header">
+          <h2 data-es="Mi Carrito" data-en="My Cart">Mi Carrito</h2>
+          <button class="close-btn" id="closeCart">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="cart-items" id="cartItems">
+            <p
+              class="empty-message"
+              data-es="Tu carrito está vacío"
+              data-en="Your cart is empty"
+            >
+              Tu carrito está vacío
+            </p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <!-- CUPONES -->
+          <div class="coupon-section">
+            <label data-es="Código de Cupón:" data-en="Coupon Code:"
+              >Código de Cupón:</label
+            >
+            <div class="coupon-input-group">
+              <input
+                type="text"
+                id="couponInput"
+                placeholder="Ej: GAMING2024"
+                maxlength="20"
+              />
+              <button
+                id="applyCouponBtn"
+                class="btn btn-secondary"
+                data-es="Aplicar"
+                data-en="Apply"
+              >
+                Aplicar
+              </button>
+            </div>
+            <div
+              id="couponMessage"
+              class="coupon-message"
+              style="display: none"
+            ></div>
+          </div>
+
+          <!-- MÉTODOS DE PAGO -->
+          <div class="payment-method-section">
+            <label data-es="Método de Pago:" data-en="Payment Method:"
+              >Método de Pago:</label
+            >
+            <select id="paymentMethod" class="payment-select">
+              <option value="">-- Seleccionar Método --</option>
+              <option value="credit-card">💳 Tarjeta de Crédito</option>
+              <option value="debit-card">🏦 Tarjeta de Débito</option>
+              <option value="paypal">🔵 PayPal</option>
+              <option value="bank-transfer">🏧 Transferencia Bancaria</option>
+              <option value="crypto">₿ Criptomonedas</option>
+              <option value="installments">📅 Cuotas Sin Interés</option>
+              <option value="wallet">📱 Billetera Digital</option>
+            </select>
+          </div>
+
+          <!-- RESUMEN -->
+          <div class="cart-summary">
+            <p>
+              <span data-es="Subtotal:" data-en="Subtotal:">Subtotal:</span>
+              <span id="subtotalPrice">$0.00</span>
+            </p>
+            <p id="discountRow" style="display: none">
+              <span data-es="Descuento:" data-en="Discount:">Descuento:</span>
+              <span id="discountPrice" class="discount-text">-$0.00</span>
+            </p>
+            <p>
+              <strong
+                ><span data-es="Total:" data-en="Total:">Total:</span>
+                <span id="totalPrice">$0.00</span></strong
+              >
+            </p>
+          </div>
+          <button
+            class="btn btn-primary"
+            id="checkoutBtn"
+            data-es="Proceder al Pago"
+            data-en="Proceed to Checkout"
+          >
+            Proceder al Pago
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL AUTENTICACIÓN -->
+    <div class="modal" id="authModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="authTitle" data-es="Iniciar Sesión" data-en="Login">
+            Iniciar Sesión
+          </h2>
+          <button class="close-btn" id="closeAuth">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="auth-tabs">
+            <button
+              class="tab-btn active"
+              id="loginTab"
+              data-es="Iniciar Sesión"
+              data-en="Login"
+            >
+              Iniciar Sesión
+            </button>
+            <button
+              class="tab-btn"
+              id="registerTab"
+              data-es="Registrarse"
+              data-en="Register"
+            >
+              Registrarse
+            </button>
+            <button
+              class="tab-btn"
+              id="guestTab"
+              data-es="Continuar como Invitado"
+              data-en="Continue as Guest"
+            >
+              Continuar como Invitado
+            </button>
+          </div>
+
+          <!-- Login Form -->
+          <form class="auth-form active" id="loginForm">
+            <div class="form-group">
+              <label data-es="Email" data-en="Email">Email</label>
+              <input type="email" placeholder="correo@ejemplo.com" required />
+            </div>
+            <div class="form-group">
+              <label data-es="Contraseña" data-en="Password">Contraseña</label>
+              <input type="password" placeholder="••••••••" required />
+            </div>
+            <button
+              type="submit"
+              class="btn btn-primary"
+              data-es="Iniciar Sesión"
+              data-en="Login"
+            >
+              Iniciar Sesión
+            </button>
+          </form>
+
+          <!-- Register Form -->
+          <form class="auth-form" id="registerForm">
+            <div class="form-group">
+              <label data-es="Nombre Completo" data-en="Full Name"
+                >Nombre Completo</label
+              >
+              <input type="text" placeholder="Tu nombre" required />
+            </div>
+            <div class="form-group">
+              <label data-es="Email" data-en="Email">Email</label>
+              <input type="email" placeholder="correo@ejemplo.com" required />
+            </div>
+            <div class="form-group">
+              <label data-es="Contraseña" data-en="Password">Contraseña</label>
+              <input type="password" placeholder="••••••••" required />
+            </div>
+            <div class="form-group">
+              <label data-es="Confirmar Contraseña" data-en="Confirm Password"
+                >Confirmar Contraseña</label
+              >
+              <input type="password" placeholder="••••••••" required />
+            </div>
+            <button
+              type="submit"
+              class="btn btn-primary"
+              data-es="Registrarse"
+              data-en="Register"
+            >
+              Registrarse
+            </button>
+          </form>
+
+          <!-- Guest Mode -->
+          <div class="auth-form guest-form" id="guestForm">
+            <div class="guest-message">
+              <i class="fas fa-user-circle"></i>
+              <p
+                data-es="Navega y compra como invitado sin crear una cuenta"
+                data-en="Browse and shop as a guest without creating an account"
+              >
+                Navega y compra como invitado sin crear una cuenta
+              </p>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="guestBtn"
+              data-es="Continuar como Invitado"
+              data-en="Continue as Guest"
+            >
+              Continuar como Invitado
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1
+          data-es="¡Bienvenido a GamerStore!"
+          data-en="Welcome to GamerStore!"
+        >
+          ¡Bienvenido a GamerStore!
+        </h1>
+        <p
+          data-es="La mejor tienda de productos gaming en línea"
+          data-en="The best online gaming products store"
+        >
+          La mejor tienda de productos gaming en línea
+        </p>
+        <a
+          href="#products"
+          class="btn btn-primary btn-lg"
+          data-es="Ver Productos"
+          data-en="View Products"
+          >Ver Productos</a
+        >
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+      <!-- FILTERS SECTION -->
+      <section id="products" class="products-section">
+        <h2 data-es="Nuestros Productos" data-en="Our Products">
+          Nuestros Productos
+        </h2>
+
+        <div class="filters">
+          <div class="filter-group">
+            <label data-es="Categoría:" data-en="Category:">Categoría:</label>
+            <select id="categoryFilter">
+              <option
+                value=""
+                data-es="Todas las categorías"
+                data-en="All categories"
+              >
+                Todas las categorías
+              </option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label data-es="Precio máximo:" data-en="Max price:"
+              >Precio máximo:</label
+            >
+            <input
+              type="range"
+              id="priceFilter"
+              min="0"
+              max="2000"
+              value="2000"
+              step="50"
+            />
+            <span id="priceValue">$2000</span>
+          </div>
+
+          <div class="filter-group">
+            <label data-es="Disponibilidad:" data-en="Availability:"
+              >Disponibilidad:</label
+            >
+            <select id="stockFilter">
+              <option value="" data-es="Todo" data-en="All">Todo</option>
+              <option
+                value="available"
+                data-es="Disponible"
+                data-en="Available"
+              >
+                Disponible
+              </option>
+              <option
+                value="limited"
+                data-es="Cantidad Limitada"
+                data-en="Limited"
+              >
+                Cantidad Limitada
+              </option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Buscar productos..."
+              data-es-placeholder="Buscar productos..."
+              data-en-placeholder="Search products..."
+            />
+          </div>
+
+          <button
+            class="btn btn-secondary"
+            id="clearFilters"
+            data-es="Limpiar Filtros"
+            data-en="Clear Filters"
+          >
+            Limpiar Filtros
+          </button>
+        </div>
+
+        <!-- PRODUCTS GRID -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Productos se cargarán aquí -->
+        </div>
+
+        <div class="no-products" id="noProducts" style="display: none">
+          <p data-es="No se encontraron productos" data-en="No products found">
+            No se encontraron productos
+          </p>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="about" class="about-section">
+        <h2 data-es="Acerca de GamerStore" data-en="About GamerStore">
+          Acerca de GamerStore
+        </h2>
+
+        <div class="about-content">
+          <div class="about-item">
+            <i class="fas fa-award"></i>
+            <h3 data-es="Productos de Calidad" data-en="Quality Products">
+              Productos de Calidad
+            </h3>
+            <p
+              data-es="Ofrecemos solo los mejores productos gaming del mercado"
+              data-en="We offer only the best gaming products on the market"
+            >
+              Ofrecemos solo los mejores productos gaming del mercado
+            </p>
+          </div>
+
+          <div class="about-item">
+            <i class="fas fa-truck"></i>
+            <h3 data-es="Envío Rápido" data-en="Fast Shipping">Envío Rápido</h3>
+            <p
+              data-es="Entrega en 24-48 horas a cualquier parte del país"
+              data-en="Delivery in 24-48 hours anywhere in the country"
+            >
+              Entrega en 24-48 horas a cualquier parte del país
+            </p>
+          </div>
+
+          <div class="about-item">
+            <i class="fas fa-headset"></i>
+            <h3 data-es="Soporte 24/7" data-en="24/7 Support">Soporte 24/7</h3>
+            <p
+              data-es="Nuestro equipo está disponible para ayudarte"
+              data-en="Our team is available to help you"
+            >
+              Nuestro equipo está disponible para ayudarte
+            </p>
+          </div>
+
+          <div class="about-item">
+            <i class="fas fa-shield-alt"></i>
+            <h3 data-es="Pago Seguro" data-en="Secure Payment">Pago Seguro</h3>
+            <p
+              data-es="Tus transacciones están completamente seguras"
+              data-en="Your transactions are completely secure"
+            >
+              Tus transacciones están completamente seguras
+            </p>
+          </div>
+        </div>
+
+        <div class="company-info">
+          <h3 data-es="¿Quiénes Somos?" data-en="Who Are We?">
+            ¿Quiénes Somos?
+          </h3>
+          <p
+            data-es="GamerStore es la tienda gaming online más grande de la región. Desde 2015 proporcionamos a gamers profesionales y aficionados los mejores equipos para mejorar su experiencia de juego. Con más de 200 productos de las marcas más reconocidas, garantizamos calidad y satisfacción en cada compra."
+            data-en="GamerStore is the largest online gaming store in the region. Since 2015 we have provided professional and amateur gamers with the best equipment to enhance their gaming experience. With more than 200 products from the most recognized brands, we guarantee quality and satisfaction in every purchase."
+          >
+            GamerStore es la tienda gaming online más grande de la región. Desde
+            2015 proporcionamos a gamers profesionales y aficionados los mejores
+            equipos para mejorar su experiencia de juego. Con más de 200
+            productos de las marcas más reconocidas, garantizamos calidad y
+            satisfacción en cada compra.
+          </p>
+        </div>
+
+        <div class="company-stats">
+          <div class="stat">
+            <h4>200+</h4>
+            <p data-es="Productos" data-en="Products">Productos</p>
+          </div>
+          <div class="stat">
+            <h4>50K+</h4>
+            <p data-es="Clientes Felices" data-en="Happy Customers">
+              Clientes Felices
+            </p>
+          </div>
+          <div class="stat">
+            <h4>100+</h4>
+            <p data-es="Marcas Premium" data-en="Premium Brands">
+              Marcas Premium
+            </p>
+          </div>
+          <div class="stat">
+            <h4>8+</h4>
+            <p data-es="Años en el Mercado" data-en="Years in Business">
+              Años en el Mercado
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4 data-es="Información" data-en="Information">Información</h4>
+          <ul>
+            <li>
+              <a href="#" data-es="Contacto" data-en="Contact">Contacto</a>
+            </li>
+            <li>
+              <a
+                href="#"
+                data-es="Políticas de Privacidad"
+                data-en="Privacy Policy"
+                >Políticas de Privacidad</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                data-es="Términos de Servicio"
+                data-en="Terms of Service"
+                >Términos de Servicio</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4 data-es="Redes Sociales" data-en="Social Media">
+            Redes Sociales
+          </h4>
+          <ul>
+            <li>
+              <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+            </li>
+            <li>
+              <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+            </li>
+            <li>
+              <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4 data-es="Categorías" data-en="Categories">Categorías</h4>
+          <ul id="footerCategories">
+            <!-- Se llena dinámicamente -->
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p
+          data-es="&copy; 2024 GamerStore. Todos los derechos reservados."
+          data-en="&copy; 2024 GamerStore. All rights reserved."
+        >
+          &copy; 2024 GamerStore. Todos los derechos reservados.
+        </p>
+      </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="assets/js/products-data.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
